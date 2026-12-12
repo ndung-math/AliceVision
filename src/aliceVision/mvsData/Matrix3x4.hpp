@@ -49,11 +49,6 @@ class Matrix3x4
           m11 * _p.x + m12 * _p.y + m13 * _p.z + m14, m21 * _p.x + m22 * _p.y + m23 * _p.z + m24, m31 * _p.x + m32 * _p.y + m33 * _p.z + m34);
     }
 
-    inline double deteminant() const
-    {
-        return m11 * m22 * m33 - m11 * m23 * m32 - m12 * m21 * m33 + m12 * m23 * m31 + m13 * m21 * m32 - m13 * m22 * m31;
-    }
-
     inline Matrix3x3 sub3x3() const
     {
         Matrix3x3 m;

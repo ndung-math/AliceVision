@@ -163,14 +163,12 @@ class Matrix3x3
         return m;
     }
 
-    inline double deteminant() const
+    inline double determinant() const
     {
-        return m11 * m22 * m33 - m11 * m23 * m32 - m12 * m21 * m33 + m12 * m23 * m31 + m13 * m21 * m32 - m13 * m22 * m31;
+        return m11 * (m33 * m22 - m32 * m23) - m21 * (m33 * m12 - m32 * m13) + m31 * (m23 * m12 - m22 * m13);
     }
 
-    inline bool isSingular() const { return (deteminant() == 0.0f); }
-
-    inline double det() const { return m11 * (m33 * m22 - m32 * m23) - m21 * (m33 * m12 - m32 * m13) + m31 * (m23 * m12 - m22 * m13); }
+    inline bool isSingular() const { return !(fabs(determinant()) >= 1e-8); }
 
     inline Matrix3x3 inverse() const
     {
@@ -208,7 +206,7 @@ class Matrix3x3
         Q = Q.transpodeAndEnd1End1();
         R = R.transpodeAndEnd1End1();
 
-        if (Q.deteminant()<0.0f)
+        if (Q.determinant()<0.0f)
         {
                 R.m11 = -R.m11;
                 R.m21 = -R.m21;
@@ -265,9 +263,9 @@ class Matrix3x3
 
     inline bool inverse(Matrix3x3& m) const
     {
-        double dt = det();
+        double dt = determinant();
 
-        if ((fabs(dt) < 0.00000001f) || std::isnan(dt))
+        if (!(fabs(dt) >= 1e-8))
         {
             return false;
         }
